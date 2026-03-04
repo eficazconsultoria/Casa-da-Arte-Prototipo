@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
+import logo from "@/assets/logo.png";
 import { Search, User, ClipboardList, ShoppingCart, Menu, X } from "lucide-react";
 import { useState, useRef } from "react";
 import { useCart } from "@/contexts/CartContext";
@@ -46,7 +47,7 @@ const Header = () => {
 
         {/* Logo */}
         <Link to="/" className="flex-shrink-0">
-          <h1 className="text-xl md:text-2xl font-bold tracking-tight">Casa da Arte</h1>
+          <img src={logo} alt="Casa da Arte" className="h-10 md:h-12 w-auto" />
         </Link>
 
         {/* Search */}
