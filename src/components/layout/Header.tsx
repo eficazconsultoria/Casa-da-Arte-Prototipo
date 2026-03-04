@@ -46,7 +46,7 @@ const Header = () => {
         </button>
 
         {/* Logo */}
-        <Link to="/" className="flex-shrink-0">
+        <Link to="/" className="flex-shrink-0 bg-secondary rounded-md px-3 py-1">
           <img src={logo} alt="Casa da Arte" className="h-10 md:h-12 w-auto" />
         </Link>
 

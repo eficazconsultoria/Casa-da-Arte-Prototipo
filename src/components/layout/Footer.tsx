@@ -1,12 +1,14 @@
 import { Link } from "react-router-dom";
-import logo from "@/assets/logo.png";
+import logoFooter from "@/assets/logo-footer.png";
 import { Mail, Phone, MapPin } from "lucide-react";
 
 const Footer = () => (
   <footer className="bg-footer-bg text-footer-fg">
     <div className="container py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
       <div>
-        <img src={logo} alt="Casa da Arte" className="h-12 w-auto mb-4 brightness-0 invert" />
+        <div className="bg-secondary rounded-md inline-block px-3 py-2 mb-4">
+          <img src={logoFooter} alt="Casa da Arte" className="h-12 w-auto" />
+        </div>
         <p className="text-sm leading-relaxed">Sua loja completa de materiais artísticos. Qualidade e variedade para artistas de todos os níveis.</p>
         <div className="flex items-center gap-2 mt-4 text-sm"><Phone className="h-4 w-4" /> (11) 3456-7890</div>
         <div className="flex items-center gap-2 mt-2 text-sm"><Mail className="h-4 w-4" /> contato@casadaarte.com.br</div>
