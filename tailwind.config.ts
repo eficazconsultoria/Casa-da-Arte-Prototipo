@@ -63,6 +63,11 @@ export default {
         "menu-fg": "hsl(var(--menu-fg))",
         "price-old": "hsl(var(--price-old))",
         "price-promo": "hsl(var(--price-promo))",
+        "price-current": "hsl(var(--price-current))",
+        "cta-buy": {
+          DEFAULT: "hsl(var(--cta-buy))",
+          foreground: "hsl(var(--cta-buy-fg))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",

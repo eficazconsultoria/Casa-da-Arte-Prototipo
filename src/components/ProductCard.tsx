@@ -50,14 +50,14 @@ const ProductCard = ({ product }: { product: Product }) => {
               <p className="text-lg font-bold text-price-promo">R$ {product.precoPromocional.toFixed(2)}</p>
             </>
           ) : (
-            <p className="text-lg font-bold">R$ {product.preco.toFixed(2)}</p>
+            <p className="text-lg font-bold text-price-current">R$ {product.preco.toFixed(2)}</p>
           )}
           {parcela && <p className="text-xs text-muted-foreground">até {product.parcelas}x de R$ {parcela}</p>}
         </div>
 
         <button
           onClick={handleAdd}
-          className="mt-3 w-full flex items-center justify-center gap-1.5 bg-primary text-primary-foreground text-sm font-medium py-2 rounded-md hover:opacity-90 transition-opacity"
+          className="mt-3 w-full flex items-center justify-center gap-1.5 bg-cta-buy text-cta-buy-foreground text-sm font-medium py-2 rounded-md hover:opacity-90 transition-opacity"
         >
           <ShoppingCart className="h-3.5 w-3.5" />
           Adicionar

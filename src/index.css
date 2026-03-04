@@ -45,8 +45,10 @@
     --badge-sale: 355 91% 39%;
     --badge-sale-fg: 0 0% 100%;
     --price-old: 0 0% 55%;
-    --price-current: 0 0% 0%;
+    --price-current: 355 91% 39%;
     --price-promo: 355 91% 39%;
+    --cta-buy: 120 100% 27%;
+    --cta-buy-fg: 0 0% 100%;
     --footer-bg: 0 0% 7%;
     --footer-fg: 0 0% 80%;
     --whatsapp: 142 70% 40%;

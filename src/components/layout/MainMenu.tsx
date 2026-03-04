@@ -11,7 +11,7 @@ const MainMenu = () => {
   return (
     <nav className="bg-menu-bg text-menu-fg hidden md:block relative" aria-label="Menu principal">
       <div className="container">
-        <ul className="flex items-center gap-0">
+        <ul className="flex items-center justify-between w-full">
           {[...menuItems, ...specialItems].map(cat => {
             const slug = cat.slug;
             const link = ["atacado", "marcas", "outlet"].includes(slug) ? `/${slug}` : `/categoria/${slug}`;
