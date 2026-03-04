@@ -66,7 +66,7 @@ const StandardPDP = ({ product }: { product: Product }) => {
                 <p className="text-3xl font-bold text-price-promo">R$ {product.precoPromocional.toFixed(2)}</p>
               </>
             ) : (
-              <p className="text-3xl font-bold">R$ {product.preco.toFixed(2)}</p>
+              <p className="text-3xl font-bold text-price-current">R$ {product.preco.toFixed(2)}</p>
             )}
             <p className="text-sm text-muted-foreground mt-1">
               até {product.parcelas}x de R$ {(price / product.parcelas).toFixed(2)} sem juros
@@ -90,11 +90,11 @@ const StandardPDP = ({ product }: { product: Product }) => {
 
           <div className="flex gap-3 mb-6">
             <button onClick={handleAdd}
-              className="flex-1 flex items-center justify-center gap-2 border-2 border-primary text-primary py-3 rounded-md font-semibold text-sm hover:bg-secondary transition-colors">
+              className="flex-1 flex items-center justify-center gap-2 border-2 border-cta-buy text-cta-buy py-3 rounded-md font-semibold text-sm hover:bg-secondary transition-colors">
               <ShoppingCart className="h-4 w-4" /> Adicionar
             </button>
             <Link to="/carrinho" onClick={handleAdd}
-              className="flex-1 flex items-center justify-center gap-2 bg-primary text-primary-foreground py-3 rounded-md font-semibold text-sm hover:opacity-90 transition-opacity">
+              className="flex-1 flex items-center justify-center gap-2 bg-cta-buy text-cta-buy-foreground py-3 rounded-md font-semibold text-sm hover:opacity-90 transition-opacity">
               <Zap className="h-4 w-4" /> Comprar agora
             </Link>
           </div>
@@ -252,12 +252,12 @@ const BrushPDP = ({ product }: { product: Product }) => {
 
           <div className="border-t pt-3 mb-3">
             <p className="text-sm">Itens selecionados: <strong>{totalSelected}</strong></p>
-            <p className="text-2xl font-bold mt-1">A partir de: R$ {minPrice.toFixed(2)}</p>
+            <p className="text-2xl font-bold text-price-current mt-1">A partir de: R$ {minPrice.toFixed(2)}</p>
             <p className="text-sm text-whatsapp font-medium mt-1">5% de desconto no pix e boleto!</p>
           </div>
 
           <button onClick={handleAddAll} disabled={totalSelected === 0}
-            className="w-full bg-primary text-primary-foreground py-3 rounded-md font-semibold text-sm hover:opacity-90 transition-opacity disabled:opacity-40 flex items-center justify-center gap-2">
+            className="w-full bg-cta-buy text-cta-buy-foreground py-3 rounded-md font-semibold text-sm hover:opacity-90 transition-opacity disabled:opacity-40 flex items-center justify-center gap-2">
             <ShoppingCart className="h-4 w-4" /> Adicionar ao carrinho
           </button>
         </div>

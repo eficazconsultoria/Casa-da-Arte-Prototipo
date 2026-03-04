@@ -8,6 +8,7 @@ import { brands } from "@/data/brands";
 import ProductCard from "@/components/ProductCard";
 import Newsletter from "@/components/Newsletter";
 import Layout from "@/components/layout/Layout";
+import { BannerBlock1, BannerBlock2, BannerBlock3, BannerBlock4, BannerBlock5 } from "@/components/PromoBanners";
 
 const HeroBanner = () => {
   const [current, setCurrent] = useState(0);
@@ -94,6 +95,8 @@ const Index = () => {
 
       <ProductCarousel title="🆕 Lançamentos" prods={lancamentos} />
 
+      <BannerBlock1 />
+
       {/* Brands */}
       <section className="py-8 bg-secondary">
         <div className="container">
@@ -108,6 +111,8 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      <BannerBlock2 />
 
       {/* Categories */}
       <section className="py-10">
@@ -127,8 +132,15 @@ const Index = () => {
         </div>
       </section>
 
+      <BannerBlock3 />
+
       <ProductCarousel title="🔥 Ofertas Imperdíveis" prods={ofertas} />
+
+      <BannerBlock4 />
+
       <ProductCarousel title="⭐ Mais Vendidos" prods={maisVendidos} />
+
+      <BannerBlock5 />
 
       <Newsletter />
     </Layout>
