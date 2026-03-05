@@ -38,7 +38,7 @@ const Header = () => {
   };
 
   return (
-    <header className="bg-background border-b sticky top-0 z-40">
+    <header className="bg-[#efefef] border-b sticky top-0 z-40">
       <div className="container flex items-center justify-between py-3 gap-4">
         {/* Mobile menu toggle */}
         <button className="md:hidden p-2" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Menu">
