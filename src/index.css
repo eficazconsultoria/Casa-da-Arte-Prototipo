@@ -38,7 +38,7 @@
 
     --topbar-bg: 0 0% 0%;
     --topbar-fg: 0 0% 100%;
-    --header-bg: 0 0% 100%;
+    --header-bg: 0 0% 93.7%;
     --header-fg: 0 0% 0%;
     --menu-bg: 0 0% 0%;
     --menu-fg: 0 0% 100%;
@@ -49,8 +49,8 @@
     --price-promo: 355 91% 39%;
     --cta-buy: 120 100% 27%;
     --cta-buy-fg: 0 0% 100%;
-    --footer-bg: 0 0% 7%;
-    --footer-fg: 0 0% 80%;
+    --footer-bg: 0 0% 93.7%;
+    --footer-fg: 0 0% 0%;
     --whatsapp: 142 70% 40%;
   }
 }

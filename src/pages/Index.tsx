@@ -93,7 +93,7 @@ const Index = () => {
     <Layout>
       <HeroBanner />
 
-      <ProductCarousel title="🆕 Lançamentos" prods={lancamentos} />
+      <ProductCarousel title="Lançamentos" prods={lancamentos} />
 
       <BannerBlock1 />
 
@@ -134,11 +134,11 @@ const Index = () => {
 
       <BannerBlock3 />
 
-      <ProductCarousel title="🔥 Ofertas Imperdíveis" prods={ofertas} />
+      <ProductCarousel title="Ofertas Imperdíveis" prods={ofertas} />
 
       <BannerBlock4 />
 
-      <ProductCarousel title="⭐ Mais Vendidos" prods={maisVendidos} />
+      <ProductCarousel title="Mais Vendidos" prods={maisVendidos} />
 
       <BannerBlock5 />
 
