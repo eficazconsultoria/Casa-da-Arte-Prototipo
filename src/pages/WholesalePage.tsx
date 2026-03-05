@@ -15,20 +15,6 @@ const WholesalePage = () => (
           <li>Atendimento dedicado</li>
         </ul>
       </div>
-      <h2 className="text-lg font-bold mb-4">Solicitar orçamento</h2>
-      <form className="space-y-4 max-w-md">
-        <div><label className="text-sm font-medium block mb-1">Nome / Empresa</label>
-          <input className="w-full border rounded-md px-3 py-2.5 text-sm bg-background outline-none focus:ring-2 focus:ring-ring" /></div>
-        <div><label className="text-sm font-medium block mb-1">E-mail</label>
-          <input type="email" className="w-full border rounded-md px-3 py-2.5 text-sm bg-background outline-none focus:ring-2 focus:ring-ring" /></div>
-        <div><label className="text-sm font-medium block mb-1">Telefone</label>
-          <input className="w-full border rounded-md px-3 py-2.5 text-sm bg-background outline-none focus:ring-2 focus:ring-ring" /></div>
-        <div><label className="text-sm font-medium block mb-1">Mensagem / Produtos de interesse</label>
-          <textarea rows={4} className="w-full border rounded-md px-3 py-2.5 text-sm bg-background outline-none focus:ring-2 focus:ring-ring resize-none" /></div>
-        <button type="button" className="bg-primary text-primary-foreground px-8 py-2.5 rounded-md text-sm font-medium hover:opacity-90">
-          Enviar solicitação
-        </button>
-      </form>
     </div>
   </Layout>
 );
