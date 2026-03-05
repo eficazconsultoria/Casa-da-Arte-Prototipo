@@ -3,7 +3,7 @@ import logoFooter from "@/assets/logo-footer.png";
 import { Mail, Phone, MapPin, Instagram, Facebook, Youtube } from "lucide-react";
 
 const Footer = () => (
-  <footer className="bg-[#efefef] text-foreground">
+  <footer className="bg-[#efefef] text-foreground" style={{ borderTop: "5px solid #000" }}>
     <div className="container py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
       <div>
         <div className="bg-secondary rounded-md inline-block px-3 py-2 mb-4">
