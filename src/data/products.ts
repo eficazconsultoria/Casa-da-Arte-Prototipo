@@ -4,6 +4,14 @@ export interface ProductVariation {
   estoque: number;
 }
 
+export interface ColorVariation {
+  corNome: string;
+  corCodigo: string;
+  preco: number;
+  estoque: number;
+  imagem: string;
+}
+
 export interface Product {
   id: string;
   nome: string;
@@ -22,9 +30,11 @@ export interface Product {
   especificacoes?: Record<string, string>;
   tags: string[];
   sku: string;
-  tipoProduto?: "pincel";
+  tipoProduto?: "pincel" | "tinta";
   temNumeracao?: boolean;
   variacoes?: ProductVariation[];
+  temVariacoesCor?: boolean;
+  variacoesCores?: ColorVariation[];
 }
 
 function generateProducts(): Product[] {
@@ -32,6 +42,28 @@ function generateProducts(): Product[] {
   let id = 1;
 
   // Tintas (15 products)
+  // Paint color names and codes for variations
+  const paintColors = [
+    { corNome: "BRANCO", corCodigo: "01" },
+    { corNome: "AMARELO CLARO", corCodigo: "02" },
+    { corNome: "AMARELO OURO", corCodigo: "03" },
+    { corNome: "LARANJA", corCodigo: "04" },
+    { corNome: "VERMELHO VIVO", corCodigo: "05" },
+    { corNome: "VERMELHO CARMIM", corCodigo: "06" },
+    { corNome: "ROSA", corCodigo: "07" },
+    { corNome: "MAGENTA", corCodigo: "08" },
+    { corNome: "VIOLETA", corCodigo: "09" },
+    { corNome: "AZUL TURQUESA", corCodigo: "10" },
+    { corNome: "AZUL CELESTE", corCodigo: "11" },
+    { corNome: "AZUL COBALTO", corCodigo: "12" },
+    { corNome: "VERDE FOLHA", corCodigo: "13" },
+    { corNome: "VERDE MUSGO", corCodigo: "14" },
+    { corNome: "MARROM", corCodigo: "15" },
+    { corNome: "OCRE", corCodigo: "16" },
+    { corNome: "PRETO", corCodigo: "17" },
+    { corNome: "INCOLOR", corCodigo: "18" },
+  ];
+
   const tintaNames = [
     "Tinta Acrílica Fosca 37ml", "Tinta Acrílica Brilhante 60ml", "Tinta a Óleo 20ml",
     "Aquarela em Pastilha 12 cores", "Tinta para Tecido 37ml", "Tinta Acrílica 250ml",
@@ -51,6 +83,16 @@ function generateProducts(): Product[] {
     const preco = +(Math.random() * 40 + 5).toFixed(2);
     const hasDiscount = i % 3 === 0;
     const desc = hasDiscount ? Math.floor(Math.random() * 25 + 5) : 0;
+    // First 8 paint products get color variations
+    const hasCores = i < 8;
+    const variacoesCores = hasCores
+      ? paintColors.map(c => ({
+          ...c,
+          preco: +(preco + Math.random() * 2 - 1).toFixed(2),
+          estoque: c.corCodigo === "09" || c.corCodigo === "18" ? 0 : Math.floor(Math.random() * 20 + 1),
+          imagem: tintaImages[i % tintaImages.length],
+        }))
+      : undefined;
     products.push({
       id: `p${id++}`, nome, slug: nome.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
       categoria: "tintas", subcategoria: tintaSubs[i], marca: i < 5 ? "Acrilex" : i < 10 ? "Corfix" : "Winsor & Newton",
@@ -60,6 +102,9 @@ function generateProducts(): Product[] {
       imagens: [tintaImages[i % tintaImages.length]], descricao: `${nome} de alta qualidade para trabalhos artísticos profissionais e amadores.`,
       especificacoes: { "Volume": nome.match(/\d+ml/)?.[0] || "N/A", "Acabamento": i % 2 === 0 ? "Fosco" : "Brilhante" },
       tags: hasDiscount ? ["oferta"] : i < 3 ? ["lançamento"] : ["mais vendido"], sku: `TIN-${String(id).padStart(4, "0")}`,
+      tipoProduto: hasCores ? "tinta" : undefined,
+      temVariacoesCor: hasCores || undefined,
+      variacoesCores,
     });
   });
 
