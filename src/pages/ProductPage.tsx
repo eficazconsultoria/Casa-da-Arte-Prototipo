@@ -4,6 +4,7 @@ import { getProductBySlug, getProductsByCategory, Product } from "@/data/product
 import { useCart } from "@/contexts/CartContext";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ProductCard from "@/components/ProductCard";
+import PaintPDP from "@/components/PaintPDP";
 import Layout from "@/components/layout/Layout";
 import { Minus, Plus, ShoppingCart, Zap, Star } from "lucide-react";
 
@@ -13,6 +14,10 @@ const ProductPage = () => {
 
   if (!product) {
     return <Layout><div className="container py-20 text-center"><h1 className="text-2xl font-bold">Produto não encontrado</h1></div></Layout>;
+  }
+
+  if (product.temVariacoesCor && product.variacoesCores) {
+    return <Layout><PaintPDP product={product} /></Layout>;
   }
 
   if (product.temNumeracao && product.variacoes) {
